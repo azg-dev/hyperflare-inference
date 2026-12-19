@@ -604,6 +604,7 @@ mod tests {
             vision,
             cache: CacheContract {
                 codec_layout: None,
+                kv_staging: None,
                 page_tokens: 0,
                 regions: vec![],
                 page_tables: vec![],
