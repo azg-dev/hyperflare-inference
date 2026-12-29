@@ -1,0 +1,44 @@
+{
+  "locked_at": "2026-12-29",
+  "target": "RTX 5090 32 GB (GB202, SM120) in a Proxmox guest, 128 GB host RAM",
+  "components": [
+    {
+      "name": "staged-engine",
+      "repo": "hiyazakite/hyperflare-inference",
+      "branch": "kv-staging",
+      "commit": "ccbdd68f1ad03439649e62d6f4fc43ebe5bddc2d",
+      "tree": "54aa23fe8a04c05b19623b18a103484ea162c597",
+      "commit_date": "2026-12-23"
+    },
+    {
+      "name": "staged-recipes",
+      "repo": "hiyazakite/hyperflare-recipes",
+      "branch": "kv-staging",
+      "commit": "a302388de60f866411c30961b72510d6bae57161",
+      "tree": "da8c43a6d1dab1f5b7d2cd7a53bdb6b824761073",
+      "commit_date": "2026-12-25",
+      "base_repo": "local-inference-lab/hyperflare-recipes"
+    },
+    {
+      "name": "flashinfer",
+      "repo": "local-inference-lab/flashinfer",
+      "commit": "040a51d9bb548dd7915d08aea68c5d5463596f05",
+      "tree": "1c52c75cade423b0baaf56f4688be4a020b40af0",
+      "commit_date": "2026-12-22",
+      "why": "The commit upstream names as part of its measured stack; carries the SM12x fused planar-FP8 prefill indexer work."
+    },
+    {
+      "name": "upstream-engine-base",
+      "repo": "NVIDIA/hyperflare-inference",
+      "commit": "e6ec8ebc0601c218cd01148a430903c5cbec4835",
+      "tree": "cc6b6da2bfb1286f6b4e4e1d511fd417bc2b34cd",
+      "commit_date": "2026-12-19",
+      "why": "Iteration 0 parent of the staging patch, kept for provenance only."
+    }
+  ],
+  "known_floating": [
+    "staged-recipes pyproject.toml pins ignition to the moving git branch kv-staging; build must substitute the staged-engine commit above.",
+    "staged-recipes pyproject.toml pins flashinfer-python to the moving branch main; build must substitute 040a51d9.",
+    "Neither repo ships a lock file, so a build is reproducible only if these pins are applied and the resolved environment is recorded after the first successful build."
+  ]
+}

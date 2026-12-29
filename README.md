@@ -35,6 +35,10 @@ Both staged repos are Apache-2.0 forks, with no releases at review time. The eng
 
 Until a test runs on physical hardware or an equivalent passthrough guest, all throughput and capacity targets above are unverified.
 
+## Iteration 2 (in progress) | build lock landed
+
+`pins.json`, `MANIFEST.md` and `scripts/` now pin the whole stack by commit and tree hash and turn the fit question into arithmetic: `verify-pins.sh`, `fetch-pins.sh`, `preflight-5090.sh`, `staging-budget.py`. See [MANIFEST.md](MANIFEST.md) for the gates and the A/B decision bar. Still no hardware run: the 5090 access is queued behind the user's other hardware asks, so this week's work is everything that does not need the card.
+
 ## Iteration 1 | 2026-12-29 | upstream re-pinned, 5090 run still pending
 
 Upstream moved after iteration 0, and both branches were rebased, so the old pins no longer build against the new recipes. Re-pinned to the current heads:
